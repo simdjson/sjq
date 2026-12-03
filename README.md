@@ -88,6 +88,13 @@ has the method and the table).
   <img src="docs/bench-document-light.svg" alt="Wall time of jq and sjq on one 840 MB document">
 </picture>
 
+How much `-P` helps depends on how much a filter prints. The threads share
+the work of reading and filtering, but a single thread writes the output, in
+order. A filter that prints a little from each record, such as `.id`, keeps
+getting faster as threads are added. A filter that prints about as much as it
+reads, such as `-c .`, soon waits on the disk or on the next program in the
+pipe, and gains little from more than a few threads.
+
 ## Compatibility
 
 sjq implements the jq 1.8 language:
