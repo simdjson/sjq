@@ -52,7 +52,9 @@ download the zip files from the releases page.
 brew install simdjson/tap/sjq                          # Homebrew (macOS, Linux)
 scoop bucket add sjq https://github.com/simdjson/sjq   # Scoop (Windows)
 scoop install sjq/sjq
-pip install simdjson-jq                                # PyPI (also pipx, uv tool)
+pip install simdjson-jq                                # PyPI (pip, pipx)
+uv tool install simdjson-jq                            # PyPI with uv
+uvx --from simdjson-jq sjq '.a' file.json              # uv, without installing
 ```
 
 **From source** (CMake 3.15 or later, a C++17 compiler):
