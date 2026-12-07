@@ -34,6 +34,7 @@ With a package manager:
 brew install simdjson/tap/sjq                          # Homebrew (macOS, Linux)
 scoop bucket add sjq https://github.com/simdjson/sjq   # Scoop (Windows)
 scoop install sjq/sjq
+pip install simdjson-jq                                # PyPI (also pipx, uv tool)
 ```
 
 The scripts download the binary for your system from the latest
