@@ -17,6 +17,7 @@ import base64
 import hashlib
 import io
 import os
+import re
 import stat
 import sys
 import tarfile
@@ -25,6 +26,7 @@ import zipfile
 NAME = "simdjson-jq"
 DIST = "simdjson_jq"
 SUMMARY = "A fast, jq-compatible command-line JSON processor built on simdjson (the sjq binary)"
+REPO = "simdjson/sjq"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # Release asset -> wheel platform tag. The Linux binaries are static: they
@@ -68,9 +70,32 @@ def extract_binary(path):
     raise SystemExit(f"{path}: no sjq binary")
 
 
+def absolute_links(readme, tag):
+    """PyPI shows the README out of the repository: relative links (the
+    benchmark images under docs/) point at the files of the release tag."""
+    raw = f"https://raw.githubusercontent.com/{REPO}/{tag}/"
+    blob = f"https://github.com/{REPO}/blob/{tag}/"
+
+    def relative(url):
+        return not re.match(r"[a-z][a-z0-9+.-]*:|#|/", url)
+
+    def html(m):
+        url = m.group(2)
+        return f'{m.group(1)}="{raw + url if relative(url) else url}"'
+
+    def markdown(m):
+        url = m.group(2)
+        if not relative(url):
+            return m.group(0)
+        return f"{m.group(1)}({(raw if m.group(1).startswith('!') else blob) + url})"
+
+    readme = re.sub(r'\b(src|srcset)="([^"]+)"', html, readme)
+    return re.sub(r"(!?\[[^\]]*\])\(([^)\s]+)\)", markdown, readme)
+
+
 def metadata(version):
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-        readme = f.read()
+        readme = absolute_links(f.read(), f"v{version}")
     headers = [
         "Metadata-Version: 2.4",
         f"Name: {NAME}",
