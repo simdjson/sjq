@@ -1,16 +1,16 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "A jq-compatible command-line JSON processor built on simdjson",
     "homepage": "https://simdjson.github.io/sjq/",
     "license": "Apache-2.0|MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/simdjson/sjq/releases/download/v0.4.0/sjq-windows-x86_64.zip",
-            "hash": "dd0e0a77aedb17f2978880be6fdb8bc98d911a59c3e9eb52cfd18f234627c346"
+            "url": "https://github.com/simdjson/sjq/releases/download/v0.4.1/sjq-windows-x86_64.zip",
+            "hash": "31fab170d2b3cc1fe88cfc7755dcd9d0a1f6e88c68563b85a5db60b1b22ab0dc"
         },
         "arm64": {
-            "url": "https://github.com/simdjson/sjq/releases/download/v0.4.0/sjq-windows-arm64.zip",
-            "hash": "4fd18079357252d9e7ebe45fdd2403e9014047823e57ac903bd617e0645e585a"
+            "url": "https://github.com/simdjson/sjq/releases/download/v0.4.1/sjq-windows-arm64.zip",
+            "hash": "5fb5372b87488ba042f901e4ac16061c96d0b674e9c170498d79a34c086af572"
         }
     },
     "bin": "sjq.exe",
